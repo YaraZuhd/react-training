@@ -25,7 +25,7 @@ A React-based e-commerce training application featuring user authentication, pro
 ## Prerequisites
 
 - Node.js >= 14
-- A running backend API at `http://localhost:3000` with the following endpoints:
+- The backend API ([node.js.train](https://github.com/YaraZuhd/node.js.train)) running at `http://localhost:3000`. Note the dev server also defaults to port 3000, so start the frontend with `PORT=3001 npm start`. Endpoints used:
   - `POST /login`
   - `POST /signup`
   - `GET /products`
@@ -50,12 +50,14 @@ npm install
 
 ### `npm start`
 
-Runs the app in development mode at [http://localhost:3000](http://localhost:3000).
+Runs the app in development mode at [http://localhost:3000](http://localhost:3000) (use `PORT=3001` if the API is running locally).
 The page reloads automatically when you save changes.
 
 ### `npm test`
 
-Launches the test runner in interactive watch mode.
+Launches the test runner in interactive watch mode. Use `npm run test:ci` for a single run.
+
+Tests use Jest and React Testing Library. They cover the cart reducers and async lifecycle (`src/redux/cartSlice.test.js`) and the login form, including validation messages, successful login (token stored, redirect) and error responses (`src/component/Login/Login.test.js`). Network calls are mocked.
 
 ### `npm run build`
 

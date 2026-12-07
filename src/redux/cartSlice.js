@@ -97,8 +97,8 @@ const cartSlice = createSlice({
         (item) => 
         item.productId === action.payload
       );
-      // state.cartInfo.quentity =
-      //   state.cartInfo.quentity - state.cartItemsArray[itemIndex].quantity;
+      // state.cartInfo.quantity =
+      //   state.cartInfo.quantity - state.cartItemsArray[itemIndex].quantity;
       // state.cartInfo.price =
       //   state.cartInfo.price - state.cartItemsArray[itemIndex].price;
       state.cartItemsArray = state.cartItemsArray.filter((item) => {
@@ -115,7 +115,7 @@ const cartSlice = createSlice({
     [cartFetch.fulfilled]: (state, action) => {
       state.cartInfo = action.payload;
       state.cartItemsArray = action.payload.items;
-      state.cartTotalQuantity = action.payload.quentity;
+      state.cartTotalQuantity = action.payload.quantity;
       state.cartTotalAmount = action.payload.price;
       state.status = "success";
     },
@@ -128,7 +128,7 @@ const cartSlice = createSlice({
     [emptyCart.fulfilled]: (state, action) => {
       state.cartInfo = action.payload;
       state.cartItemsArray = action.payload.items;
-      state.cartTotalQuantity = action.payload.quentity;
+      state.cartTotalQuantity = action.payload.quantity;
       state.cartTotalAmount = action.payload.price;
       state.status = "success";
     },
